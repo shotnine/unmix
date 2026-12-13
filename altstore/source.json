@@ -24,8 +24,29 @@
         "entitlements": [],
         "privacy": {}
       },
-      "versions": []
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-12",
+          "localizedDescription": "First release: UVR's MDX-Net vocal and instrumental separation on the iPhone's GPU.\n\n- Pick a song or video from Files, or send one with Open in.\n- Download models from UVR's model library: Inst HQ 3/4/5, Kim Vocal 2, Voc FT, Karaoke 2, Reverb HQ, Crowd HQ, drums, bass. Other MDX-Net models UVR knows can be imported.\n- Play the stems together with their own levels, and save the mix as you hear it.\n- WAV or M4A; results also appear in the Files app.\n\nEarly version, not yet tried on many phones. If separation sounds wrong, run Settings › Check the engine and report what it shows.",
+          "downloadURL": "https://github.com/shotnine/unmix/releases/download/v0.1.0/Unmix-0.1.0.ipa",
+          "size": 1331603,
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ],
-  "news": []
+  "news": [
+    {
+      "title": "Unmix 0.1.0",
+      "identifier": "release-0.1.0",
+      "caption": "First release: UVR's MDX-Net vocal and instrumental separation on the iPhone's GPU.",
+      "date": "2026-12-12",
+      "tintColor": "#38B6FF",
+      "appID": "com.shotnine.unmix",
+      "notify": true,
+      "url": "https://github.com/shotnine/unmix/releases/tag/v0.1.0"
+    }
+  ]
 }
