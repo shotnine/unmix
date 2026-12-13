@@ -4,7 +4,7 @@ Splits a song into vocals and instrumental (and more) on your iPhone, with the M
 [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui). Nothing is uploaded:
 the models download once from UVR's model library and run on the phone's GPU.
 
-- Pick any song or video from Files, or send one to Unmix with **Open in**.
+- Pick any song or video from Files, a song from your Music library (bought or synced, not Apple Music), or send one to Unmix with **Open in**.
 - Models: Inst HQ 3, 4 and 5, Kim Vocal 2, Voc FT, Karaoke 2 (keeps backing vocals), Reverb HQ,
   Crowd HQ, and drums and bass. Any other MDX-Net model UVR knows can be imported as a .onnx file.
 - Listen to the stems together, change their levels, and save the mix as you hear it.

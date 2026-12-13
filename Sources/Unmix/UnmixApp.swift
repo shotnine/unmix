@@ -1,3 +1,4 @@
+import MediaPlayer
 import SwiftUI
 import UniformTypeIdentifiers
 import UnmixCore
@@ -23,6 +24,7 @@ struct HomeView: View {
     @EnvironmentObject var app: AppModel
     @EnvironmentObject var models: ModelStore
     @State private var picking = false
+    @State private var showLibrary = false
     @State private var showModels = false
     @State private var showSettings = false
     @State private var path: [ResultItem] = []
@@ -49,6 +51,13 @@ struct HomeView: View {
             .fileImporter(isPresented: $picking, allowedContentTypes: [.audio, .movie, .audiovisualContent]) { r in
                 if case .success(let url) = r { Task { await app.pick(url) } }
             }
+            .sheet(isPresented: $showLibrary) {
+                LibraryPicker { item in
+                    showLibrary = false
+                    if let item { Task { await app.pick(library: item) } }
+                }
+                .ignoresSafeArea()
+            }
             .sheet(isPresented: $showModels) { ModelsView() }
             .sheet(isPresented: $showSettings) { SettingsView() }
             .alert("Something went wrong", isPresented: Binding(get: { app.error != nil }, set: { if !$0 { app.error = nil } })) {
@@ -71,8 +80,13 @@ struct HomeView: View {
                     }
                 }
             }
-            Button(app.song == nil ? "Choose a song…" : "Choose another song…") { picking = true }
-                .disabled(app.isRunning)
+            Menu {
+                Button { picking = true } label: { Label("From Files", systemImage: "folder") }
+                Button { openLibrary() } label: { Label("From Music Library", systemImage: "music.note.list") }
+            } label: {
+                Text(app.song == nil ? "Choose a song…" : "Choose another song…")
+            }
+            .disabled(app.isRunning)
         }
     }
 
@@ -127,6 +141,16 @@ struct HomeView: View {
         }
     }
 
+    private func openLibrary() {
+        Task {
+            let status = await withCheckedContinuation { (c: CheckedContinuation<MPMediaLibraryAuthorizationStatus, Never>) in
+                MPMediaLibrary.requestAuthorization { c.resume(returning: $0) }
+            }
+            if status == .authorized { showLibrary = true }
+            else { app.error = "Unmix isn't allowed to see your music. Turn on Media & Apple Music in Settings › Unmix." }
+        }
+    }
+
     private func eta(_ p: Double) -> String {
         guard let start = app.startedAt, p > 0.03 else { return "\(Int(p * 100)) %" }
         let left = Date().timeIntervalSince(start) / p * (1 - p)
@@ -153,5 +177,30 @@ struct HomeView: View {
     static func time(_ s: Double) -> String {
         let t = Int(s.rounded())
         return String(format: "%d:%02d", t / 60, t % 60)
+    }
+}
+
+/// The system's song picker. Calls back with nil when cancelled.
+struct LibraryPicker: UIViewControllerRepresentable {
+    let onPick: (MPMediaItem?) -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
+
+    func makeUIViewController(context: Context) -> MPMediaPickerController {
+        let p = MPMediaPickerController(mediaTypes: .music)
+        p.allowsPickingMultipleItems = false
+        p.showsCloudItems = false
+        p.prompt = "Bought and synced songs work. Apple Music songs are copy-protected."
+        p.delegate = context.coordinator
+        return p
+    }
+
+    func updateUIViewController(_ p: MPMediaPickerController, context: Context) {}
+
+    final class Coordinator: NSObject, MPMediaPickerControllerDelegate {
+        let onPick: (MPMediaItem?) -> Void
+        init(onPick: @escaping (MPMediaItem?) -> Void) { self.onPick = onPick }
+        func mediaPicker(_ picker: MPMediaPickerController, didPickMediaItems items: MPMediaItemCollection) { onPick(items.items.first) }
+        func mediaPickerDidCancel(_ picker: MPMediaPickerController) { onPick(nil) }
     }
 }

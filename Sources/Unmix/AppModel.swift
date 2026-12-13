@@ -1,4 +1,5 @@
 import AVFoundation
+import MediaPlayer
 import SwiftUI
 import UnmixCore
 
@@ -140,6 +141,24 @@ final class AppModel: ObservableObject {
         guard try await !asset.loadTracks(withMediaType: .audio).isEmpty else { throw AudioIOError.noAudio }
         let seconds = try await asset.load(.duration).seconds
         song = PickedSong(url: url, name: name, seconds: seconds.isFinite ? seconds : 0)
+    }
+
+    /// A song from the Music library: bought (iTunes) or synced songs. Apple Music ones are copy-protected.
+    /// Read straight from the library, so there's no re-encoding.
+    func pick(library item: MPMediaItem) async {
+        let title = item.title ?? "Song"
+        guard !item.hasProtectedAsset, let url = item.assetURL else {
+            error = item.isCloudItem && !item.hasProtectedAsset
+                ? "“\(title)” isn't downloaded to this iPhone. Download it in the Music app, then try again."
+                : "“\(title)” is copy-protected, so Unmix can't read it. Apple Music subscription songs are protected; songs you bought in the iTunes Store or synced from a computer work."
+            return
+        }
+        do {
+            let artist = item.artist.map { "\($0) – " } ?? ""
+            try await use(url, name: artist + title)
+        } catch {
+            self.error = error.localizedDescription
+        }
     }
 
     /// A stem of an earlier result becomes the song to separate (e.g. a vocal into de-reverb).
