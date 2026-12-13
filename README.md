@@ -18,6 +18,15 @@ network, the STFT and the separation loop against ONNX Runtime and UVR's own PyT
 Keep Unmix open while it separates: iOS doesn't let apps use the GPU in the background, so it
 pauses and carries on when you come back.
 
+## Install
+
+Add the AltStore / SideStore source (the shotnine source, with all of shotnine's apps):
+
+https://raw.githubusercontent.com/shotnine/altstore/main/source.json
+
+For this app on its own: `https://raw.githubusercontent.com/shotnine/unmix/main/altstore/source.json`.
+Or download the IPA from the [releases](https://github.com/shotnine/unmix/releases).
+
 ## Not included
 
 UVR's other networks (Demucs, VR, MDX23C, Roformer and the rest) run on PyTorch and aren't part

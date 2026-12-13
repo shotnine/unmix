@@ -1,0 +1,31 @@
+{
+  "name": "Unmix",
+  "identifier": "com.shotnine.unmix.source",
+  "subtitle": "Vocal remover on your iPhone",
+  "description": "Unmix splits a song into vocals and instrumental on your iPhone, with Ultimate Vocal Remover's MDX-Net models.\n\n• Pick any song or video from Files.\n• Models download once from UVR's model library: Inst HQ 3/4/5, Kim Vocal 2, Voc FT, Karaoke 2, Reverb HQ, Crowd HQ, drums and bass.\n• Listen to the stems together, change their levels and save the mix.\n• Save WAV or M4A; every result is also in the Files app.\n\nRuns on the phone's GPU. Nothing is uploaded. Not made by or connected with UVR.",
+  "iconURL": "https://raw.githubusercontent.com/shotnine/unmix/main/Support/AppIcon.png",
+  "website": "https://github.com/shotnine/unmix",
+  "tintColor": "#38B6FF",
+  "featuredApps": [
+    "com.shotnine.unmix"
+  ],
+  "apps": [
+    {
+      "name": "Unmix",
+      "bundleIdentifier": "com.shotnine.unmix",
+      "developerName": "shotnine",
+      "subtitle": "Vocal remover on your iPhone",
+      "localizedDescription": "Unmix splits a song into vocals and instrumental on your iPhone, with Ultimate Vocal Remover's MDX-Net models.\n\n• Pick any song or video from Files.\n• Models download once from UVR's model library: Inst HQ 3/4/5, Kim Vocal 2, Voc FT, Karaoke 2, Reverb HQ, Crowd HQ, drums and bass.\n• Listen to the stems together, change their levels and save the mix.\n• Save WAV or M4A; every result is also in the Files app.\n\nRuns on the phone's GPU. Nothing is uploaded. Not made by or connected with UVR.",
+      "iconURL": "https://raw.githubusercontent.com/shotnine/unmix/main/Support/AppIcon.png",
+      "tintColor": "#38B6FF",
+      "category": "entertainment",
+      "screenshots": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": []
+    }
+  ],
+  "news": []
+}
