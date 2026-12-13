@@ -26,6 +26,15 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "buildVersion": "2",
+          "date": "2026-12-12",
+          "localizedDescription": "Choose a song from your Music library.\n\n- Choose a song… now offers From Files and From Music Library.\n- Songs you bought in the iTunes Store or synced from a computer work, once they're downloaded to the iPhone. They're read straight from the library, with no re-encoding.\n- Apple Music subscription songs are copy-protected by Apple, so Unmix can't read them.",
+          "downloadURL": "https://github.com/shotnine/unmix/releases/download/v0.1.1/Unmix-0.1.1.ipa",
+          "size": 1400046,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "0.1.0",
           "buildVersion": "1",
           "date": "2026-12-12",
@@ -38,6 +47,16 @@
     }
   ],
   "news": [
+    {
+      "title": "Unmix 0.1.1",
+      "identifier": "release-0.1.1",
+      "caption": "Choose a song from your Music library.",
+      "date": "2026-12-12",
+      "tintColor": "#38B6FF",
+      "appID": "com.shotnine.unmix",
+      "notify": true,
+      "url": "https://github.com/shotnine/unmix/releases/tag/v0.1.1"
+    },
     {
       "title": "Unmix 0.1.0",
       "identifier": "release-0.1.0",
