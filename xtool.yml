@@ -1,0 +1,5 @@
+version: 1
+bundleID: com.shotnine.unmix
+product: Unmix
+infoPath: Support/Info.plist
+iconPath: Support/AppIcon.png

@@ -1,0 +1,5 @@
+xtool/
+.build/
+Dev/.build/
+*.ipa
+.swiftpm/
